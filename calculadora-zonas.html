@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PULSO — Zonas y calendario de entrenamiento</title>
+<meta name="description" content="PULSO: tus zonas de entrenamiento y el calendario de tus sesiones de ciclo indoor, carrera y natación, en un solo sitio.">
+<meta name="theme-color" content="#4A0F3D">
+<meta property="og:title" content="PULSO — Zonas y calendario de entrenamiento">
+<meta property="og:description" content="Tus zonas de entrenamiento y tu calendario de sesiones. Cyclone · Carrera · Natación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#3D0A2E;
+  --brown-70:rgba(61,10,46,.72);
+  --brown-45:rgba(61,10,46,.48);
+  --brown-12:rgba(61,10,46,.13);
+  --brown-06:rgba(61,10,46,.065);
+  --burgundy:#8A0F6C;
+  --paper:#FFFFFF;
+  --shell:#F8F4F6;
+  --line:rgba(61,10,46,.15);
+  --grad1:#6B1550;
+  --grad2:#3D0A2E;
+  --grad3:#7A065C;
+
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --display:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --pad:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--shell);color:var(--brown);
+  font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding:0 0 max(48px,env(safe-area-inset-bottom));
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--pad)}
+
+header{
+  padding:44px var(--pad) 32px;
+  margin:0 calc(-1 * var(--pad)) 0;
+  background:linear-gradient(165deg,var(--grad1) 0%,var(--grad2) 55%,var(--grad3) 100%);
+  border-radius:0 0 30px 30px;
+  text-align:center;
+}
+.eyebrow{display:none}
+h1{
+  font-family:var(--display);
+  font-variation-settings:'wdth' 100,'wght' 900;
+  font-size:clamp(46px,15vw,66px);line-height:.9;letter-spacing:-.01em;
+  text-transform:uppercase;margin:0;color:#fff;
+}
+h1 span{display:none}
+.brandline{
+  font-family:var(--display);font-variation-settings:'wdth' 90,'wght' 600;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.58);
+  margin:10px 0 0;
+}
+.tagline{
+  font-family:var(--display);font-variation-settings:'wdth' 96,'wght' 700;
+  font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.88);
+  margin:16px 0 0;
+}
+
+.tabs{
+  position:sticky;top:0;z-index:20;
+  margin:22px 0 0;padding:12px 0 10px;
+  background:linear-gradient(var(--shell) 72%,rgba(246,243,241,0));
+}
+.tablist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:5px}
+.tab{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:var(--display);font-variation-settings:'wdth' 94,'wght' 700;
+  font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--brown-45);
+  padding:12px 2px 10px;border-radius:12px;transition:background .18s,color .18s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;min-height:56px;justify-content:center;
+}
+.tab .ico{font-size:17px;line-height:1}
+.tab .ico-cyclone{width:18px;height:18px;display:block;border-radius:50%;background:#fff;object-fit:cover}
+.tab[aria-selected="true"]{background:var(--brown);color:#fff}
+.tab:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+
+[hidden]{display:none !important}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:22px 20px;margin:14px 0;
+}
+.test-name{
+  font-family:var(--display);font-variation-settings:'wdth' 108,'wght' 800;
+  font-size:20px;letter-spacing:-.005em;text-transform:uppercase;margin:0;
+}
+.test-sub{margin:8px 0 0;font-size:14.5px;color:var(--brown-70)}
+
+details.how{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+details.how summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+  font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--burgundy);
+}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:'+';font-size:16px;margin-left:auto;color:var(--brown-45)}
+details.how[open] summary::after{content:'–'}
+details.how ol{margin:14px 0 2px;padding-left:20px;font-size:14.5px;color:var(--brown-70)}
+details.how li{margin-bottom:7px}
+details.how li::marker{color:var(--burgundy);font-weight:700}
+
+.field{margin-top:18px}
+.label{
+  display:block;font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--brown-45);margin-bottom:9px;
+}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.seg button{
+  appearance:none;cursor:pointer;background:var(--brown-06);border:1.5px solid transparent;
+  border-radius:13px;padding:13px 6px;color:var(--brown-70);
+  font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 700;
+  font-size:13.5px;transition:.18s;min-height:52px;line-height:1.15;
+}
+.seg button small{display:block;font-size:10px;letter-spacing:.09em;font-variation-settings:'wdth' 88,'wght' 600;opacity:.7;margin-top:3px}
+.seg button[aria-pressed="true"]{background:#fff;border-color:var(--brown);color:var(--brown)}
+.seg button:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+
+.inputrow{display:flex;align-items:center;gap:10px;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:4px 16px 4px 4px}
+.inputrow:focus-within{border-color:var(--brown)}
+input[type=number],input[type=text]{
+  flex:1;min-width:0;width:100%;border:0;background:transparent;padding:16px 12px;
+  font-family:var(--display);font-variation-settings:'wdth' 112,'wght' 700;
+  font-size:26px;color:var(--brown);
+}
+input:focus{outline:none}
+input::placeholder{color:rgba(85,58,49,.22)}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.unit{font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-45);white-space:nowrap}
+.timerow{display:flex;align-items:center;gap:6px}
+.timerow .inputrow{flex:1;padding-right:10px}
+.timerow .inputrow input{text-align:center;padding-left:0;padding-right:0}
+.colon{font-family:var(--display);font-variation-settings:'wght' 800;font-size:24px;color:var(--brown-45)}
+
+.err{margin:12px 0 0;font-size:14px;color:var(--burgundy);font-weight:600;display:none}
+.err.show{display:block}
+
+.cta{
+  width:100%;margin-top:20px;appearance:none;border:0;cursor:pointer;
+  background:var(--burgundy);color:#fff;border-radius:15px;padding:19px 16px;min-height:60px;
+  font-family:var(--display);font-variation-settings:'wdth' 104,'wght' 800;
+  font-size:14px;letter-spacing:.11em;text-transform:uppercase;
+  transition:transform .12s,filter .18s;
+}
+.cta:active{transform:scale(.985)}
+.cta:hover{filter:brightness(1.1)}
+.cta:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.reset{
+  width:100%;margin-top:10px;appearance:none;background:transparent;border:1.5px solid var(--line);
+  cursor:pointer;border-radius:15px;padding:15px;color:var(--brown-70);min-height:52px;
+  font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+}
+.reset:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+
+.results{margin-top:26px}
+.sect-label{
+  font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 700;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-45);
+  margin:0 0 12px;display:flex;align-items:center;gap:10px;
+}
+.sect-label::after{content:'';flex:1;height:1px;background:var(--line)}
+
+.hero{background:linear-gradient(135deg,var(--burgundy),var(--brown));color:#fff;border-radius:22px;padding:26px 22px;text-align:center}
+.hero .k{font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 600;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+.hero .v{font-family:var(--display);font-variation-settings:'wdth' 125,'wght' 800;
+  font-size:clamp(52px,17vw,74px);line-height:.9;margin:10px 0 0;letter-spacing:-.02em}
+.hero .u{font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 700;
+  font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:8px}
+.hero .note{font-size:12.5px;opacity:.55;margin-top:14px;line-height:1.45}
+.hero .second{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+.hero .second .v{font-size:clamp(34px,11vw,46px)}
+
+.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pcell{background:var(--paper);border:1.5px solid var(--line);border-radius:15px;padding:15px 8px;text-align:center}
+.pcell.on{border-color:var(--burgundy);background:#fff}
+.pcell .t{font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 700;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-45)}
+.pcell.on .t{color:var(--burgundy)}
+.pcell .n{font-family:var(--display);font-variation-settings:'wdth' 112,'wght' 800;font-size:23px;margin-top:6px}
+.pcell .tag{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);
+  font-weight:700;margin-top:4px;min-height:12px}
+
+.ladder{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.zone{
+  position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:0;overflow:hidden;
+}
+.zone::before{content:'';position:absolute;inset:0;background:var(--zc);opacity:.07;pointer-events:none}
+.spine{position:relative;width:var(--sw);align-self:stretch;background:var(--zc)}
+.zbody{position:relative;min-width:0;padding:15px 16px 15px 0}
+.zhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.zid{font-family:var(--display);font-variation-settings:'wdth' 118,'wght' 800;
+  font-size:16px;color:var(--zt);letter-spacing:-.01em}
+.zname{font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--brown-70)}
+.zrange{font-family:var(--display);font-variation-settings:'wdth' 115,'wght' 800;
+  font-size:22px;margin-top:7px;letter-spacing:-.01em;line-height:1.15}
+.zrange em{font-style:normal;font-variation-settings:'wdth' 100,'wght' 700;font-size:14px;color:var(--brown-45);margin-left:4px}
+.zalt{font-family:var(--display);font-variation-settings:'wdth' 108,'wght' 700;
+  font-size:15px;color:var(--brown-70);margin-top:2px}
+.zmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+  background:var(--brown-06);color:var(--brown-70);padding:5px 9px;border-radius:7px}
+.zdesc{font-size:13.5px;color:var(--brown-70);margin-top:9px}
+
+/* calendario de sesiones */
+.card.cal{padding-bottom:14px}
+.calbody{margin-top:16px}
+.calgroup{margin-bottom:4px}
+.calmonth{font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 700;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown-45);
+  margin:16px 0 8px}
+.calmonth:first-child{margin-top:2px}
+.calday{border:1px solid var(--line);border-radius:13px;margin-bottom:7px;overflow:hidden}
+.calsum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fff}
+.calsum::-webkit-details-marker{display:none}
+.calsum .chip2{width:9px;height:9px;border-radius:50%;flex:none}
+.calsum .fecha{font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 700;
+  font-size:13.5px;color:var(--brown);white-space:nowrap}
+.calsum .tipo{font-family:var(--display);font-variation-settings:'wdth' 96,'wght' 800;
+  font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calsum .car{margin-left:auto;color:var(--brown-45);font-size:12px;transition:transform .18s}
+.calday[open] .car{transform:rotate(180deg)}
+.calday .desc{padding:0 14px 14px;font-size:13.5px;color:var(--brown-70);background:#fff;line-height:1.5}
+.caltoday .calsum{background:var(--brown-06)}
+.caltoday .fecha::after{content:'· hoy';color:var(--burgundy);font-weight:700;margin-left:5px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.calempty{font-size:14px;color:var(--brown-70)}
+.calsetup{font-size:13px;color:var(--brown-45);line-height:1.55}
+.calsetup code{background:var(--brown-06);padding:2px 6px;border-radius:5px;font-size:12px}
+
+/* progreso guardado en el dispositivo */
+.chart{margin-top:14px;padding:2px 0 0}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;justify-content:center}
+.legi{display:flex;align-items:center;gap:7px}
+.legi .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.legi .et{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--brown-45);font-weight:700}
+.legi .val{font-family:var(--display);font-variation-settings:'wdth' 108,'wght' 800;font-size:14px}
+.hrow .n small{display:block;font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 700;
+  font-size:13px;color:var(--brown-45);margin-top:2px}
+.chartnote{font-size:12px;color:var(--brown-45);margin:8px 2px 0;text-align:center}
+.prog{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+.prog .save{width:100%;appearance:none;cursor:pointer;background:var(--burgundy);color:#fff;border:0;
+  border-radius:14px;padding:16px;min-height:54px;font-family:var(--display);
+  font-variation-settings:'wdth' 100,'wght' 800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.prog .save:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.prog .save[disabled]{background:var(--brown-12);color:var(--brown-45);cursor:default}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hrow:last-of-type{border-bottom:0}
+.hrow .f{font-size:13.5px;color:var(--brown-70)}
+.hrow .f b{display:block;font-weight:400;font-size:11px;color:var(--brown-45);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.hrow .n{font-family:var(--display);font-variation-settings:'wdth' 112,'wght' 800;font-size:20px;white-space:nowrap}
+.hrow .n i{font-style:normal;font-size:12.5px;font-variation-settings:'wdth' 100,'wght' 700;margin-left:7px}
+.up{color:#217544}.down{color:#A81F1F}.flat{color:var(--brown-45)}
+.hito{background:var(--brown-06);border-radius:13px;padding:13px 15px;margin-top:10px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hito .f{font-size:13px;color:var(--brown-70)}
+.hito .n{font-family:var(--display);font-variation-settings:'wdth' 108,'wght' 800;font-size:17px;white-space:nowrap}
+.progclear{appearance:none;background:transparent;border:0;cursor:pointer;color:var(--brown-45);
+  font-size:12px;text-decoration:underline;padding:10px 0 0;font-family:var(--sans)}
+
+/* nuevos componentes carrera + natación */
+.zuse{font-size:13px;color:var(--brown-45);margin-top:5px}
+.picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.picker button{appearance:none;cursor:pointer;background:var(--brown-06);border:1.5px solid transparent;
+  border-radius:12px;padding:12px 2px;color:var(--brown-70);min-height:46px;
+  font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 700;font-size:13.5px;transition:.18s}
+.picker button[aria-pressed="true"]{background:#fff;border-color:var(--brown);color:var(--brown)}
+.picker button:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+.dists{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.dcell{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center}
+.dcell .t{font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 700;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-45)}
+.dcell .n{font-family:var(--display);font-variation-settings:'wdth' 112,'wght' 800;font-size:19px;margin-top:5px}
+.tpick{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.tcard{appearance:none;width:100%;text-align:left;cursor:pointer;background:var(--brown-06);
+  border:1.5px solid transparent;border-radius:16px;padding:16px;transition:.18s}
+.tcard[aria-pressed="true"]{background:#fff;border-color:var(--brown)}
+.tcard:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
+.tcard .h{font-family:var(--display);font-variation-settings:'wdth' 104,'wght' 800;
+  font-size:15px;text-transform:uppercase;letter-spacing:.01em;color:var(--brown)}
+.tcard .b{display:inline-block;margin-top:6px;background:var(--burgundy);color:#fff;border-radius:7px;
+  padding:4px 9px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.tcard p{margin:8px 0 0;font-size:13.5px;color:var(--brown-70)}
+.objcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+.objrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.objrow:last-child{border-bottom:0}
+.objrow .k{font-size:13.5px;color:var(--brown-70)}
+.objrow .n{font-family:var(--display);font-variation-settings:'wdth' 112,'wght' 800;font-size:20px;white-space:nowrap}
+
+/* potencia relativa (cyclone) */
+.wkg{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin-top:12px;text-align:center}
+.wkg .v{font-family:var(--display);font-variation-settings:'wdth' 125,'wght' 800;
+  font-size:clamp(40px,13vw,54px);line-height:.95;letter-spacing:-.02em}
+.wkg .u{font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-45);margin-top:8px}
+.wkg .cat{display:inline-block;margin-top:14px;background:var(--burgundy);color:#fff;
+  border-radius:11px;padding:9px 16px;font-family:var(--display);
+  font-variation-settings:'wdth' 100,'wght' 800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.wkg .scale{display:flex;gap:4px;max-width:260px;margin:16px auto 0}
+.wkg .scale i{flex:1;height:6px;border-radius:3px;background:var(--brown-12)}
+.wkg .scale i.on{background:var(--burgundy)}
+.wkg .note{font-size:12.5px;color:var(--brown-45);margin:14px 0 0;line-height:1.5}
+
+/* estimación de rendimiento (running) */
+.estintro{font-size:14.5px;color:var(--brown-70);margin:0 0 12px}
+.est{display:flex;flex-direction:column;gap:9px;margin-top:0}
+.ecard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.ecard .d{font-family:var(--display);font-variation-settings:'wdth' 92,'wght' 700;
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--brown-45)}
+.ecard .t{font-family:var(--display);font-variation-settings:'wdth' 115,'wght' 800;
+  font-size:26px;margin-top:6px;letter-spacing:-.01em;line-height:1.15}
+.ecard .r{font-family:var(--display);font-variation-settings:'wdth' 108,'wght' 700;
+  font-size:15px;color:var(--brown-70);margin-top:3px}
+.estnote{font-size:12.5px;color:var(--brown-45);margin:12px 2px 0;line-height:1.5}
+
+.explain{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+.explain h3{font-family:var(--display);font-variation-settings:'wdth' 100,'wght' 800;
+  font-size:14px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 10px}
+.explain p{margin:0 0 10px;font-size:14.5px;color:var(--brown-70)}
+.explain p:last-child{margin-bottom:0}
+.explain strong{color:var(--brown);font-weight:700}
+
+footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--brown-45);line-height:1.55}
+footer p{margin:0 0 9px}
+footer .club{font-family:var(--display);font-variation-settings:'wdth' 88,'wght' 700;
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin-top:16px;color:var(--brown-45)}
+
+.fade{animation:fade .42s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+@media (min-width:520px){
+  .zrange{font-size:25px}
+  .hero{padding:32px 26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Pulso</h1>
+  <p class="brandline">by David Lloyd Gavà Mar</p>
+  <p class="tagline">Tus zonas · Tu calendario</p>
+</header>
+
+<nav class="tabs">
+  <div class="tablist" role="tablist" aria-label="Elige tu disciplina">
+    <button class="tab" role="tab" id="tab-cyclone" aria-controls="panel-cyclone" aria-selected="true"><span class="ico"><img class="ico-cyclone" alt="" src="data:image/png;base64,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brdbANprnlm3N5bDtJfD2l0rALwT7ZlmiMXjcX4kh0ny1KlTsWnTJpx33nl46KGHUmqr7BUYAPD2wrexcuVKBINBRKNRPu+BAwdi9Le+ZdWiuZLf1CKKECDg1VetokaXywUIQHNz80kzpTtzdwL7Mg3AsiQPHToEIPVb0+yhTRal6cna5yMR+/5hUbS+FmDq1KmYO3cugsEgHn30UVRVVaX0gHa73cmGqAIONjbg+eef519b0NbWxlssT5w40TpRKFgVl7pp9craV78PH320mJci763b0y0M6dbk7MyZMwWgPQFRX18P9red7HsxqxM+08ieRJkzZw6ee+45yLKMRx55BFdffTU3vpjk6skv0QKA2bNnY926dfB4PFAUBcFgEKqqYtiwYbj00kuhaCocomS1QNYNCABeeukl/tUHe3d3D7gAumzCctKvUChEoVCI7r//fiKilEYo7KQ9O32vaRrvsHOmkK7rJCc75P71r3+lSCRC+fn5NGPGDCJq7wgUj8dT5kFkdQEoKIzwjjysC68v3U//+vADIiLSdJ30ZAcB3TCoqeUw9e13HhX3KiHqZixOCcBEBI/HQzfeeCPvi9GxLyRrfkJEtHLlSoolm530JNnHpGkazZw5k3w+H51//vk0b948q3+WrcUvu56BHI1G6drrryOv38f7XJZXVpDD5aTbJtzOG58ZpkmykuBdiR5/8gnKzM4iOgU4nDKAiQgXX3wx7dixg3Rdp1gsxrve2CWYiOitt96impqalD5VRJRyTXcRA8XeK4QotfHntm3baNy4cQSAfvSjH9Hnn3/Or7H3nLb32SIieuihh8jtcVOvslIK5+Xy5m9lFeW0PtkPmvXw0JILY/uOHTTggvPpZHl9pNcpBZiI8NprrxERUSwW462MWMMR1tmmoaGBJk2axNsIMqaZpknRaLRbemixvln2pibsPaY9VFWlp556ivr160eDBg2iF154gQ4dOkREVmc8O7Bs22ENXV5//XUKh8OUH7FaLeWEQ1RS2ou8fh+99N//TZquk5LseKubBiVU6/O/un8SnUr+n3KAk68UaWSSzPoxEhHde++99NJLL3EGslbGrJ3fibZaYhrDrlYZqOzveDxOr776Ko0aNYouv/xymjlzJm3fvp3fw97mkC0StgcTES1cuJAKCwspFArx1lE54RAFghl01y9/YX3OtFora4ZOiqKSSUSLly45peASdd1O+JRREqROJxqM5Pc7XHvttZg3bx5CoRBvVkKUWk56vEREKa6b3erdvHkz3n33XezYsQOFhYW46KKLMGTIEJ57tXenZXxibpGqqvB4PPjggw8wfvx4xONxeDweROMxZGdnY//+/Rg1ahRefeVV+Hw+Pg8zeThcOE1+4WkFGLB6FbMyFFY1yHzjadOmYfHixZg3bx5Pl7Gv5TlRUlW1U0Xi/v37sWnTJrS2tnJA2SkFtqjYAuwYhWNHOl0uFxYuXIg77rgDgOVWJRIJ+NL9OHjwIIYOHYo/z56Nqsoq3iGeLTbhBLJCJ0ynWkV09dI0je97TFUbhkGyLNOVV15JN910E1et3dHHkqi9k11HVW83slhXePt+LcsyH6O9i/wrr7xCJSUllJeXRwUFBZSdnU1FRUUUCGbQwMGDaM3aL4iISGYd9gydWc2nldc9AjB7MUOLMdY0Tdq6dSuVlpbST3/6U27gnGBDTg6cfYHYWxTb2/wTUYoBZhlmMgec2Q+xWIyeeuopys7OptzcXCopLia/308V5eXk9/lp6IVDaTXvfGf1ke4JYNmrRwG2vVKMsE8//ZRycnLoiiuuoFWrVnGG29sddjSe7NQVaB2vORLojFRNpbgsUyweJzU5rpWfr6Sx48aRz++jwqIiysrOpvyCfIoURsjr89HIUSNp2WefWZ/XNWYp9yhvexrYFJBZN3fDMOijjz6i/Px8Kisro+nTp3NpNpJd2RnYHaXQDqxdM7AFwoC1S6u9Wy2LSimaSq3RNiIiisky/X7a09RvQH8KZmVSTjhEhcVF/Is3fOl+uvaG62lXXS0HNzminubpGQUwiAiyLPMQ4MaNG2nAgAHkcrnosssuoyeffJIOHjzYJZh2gOzuUMf/2wMc9s90bEnMlsyrr71GIy4ZSZGiQkrPCFBeQT6VlpdRKDdMOeEQBbMyacpvf0PNzc0Ul3lr5R7n4xkLsP1lmia1trbS7bffTk6nk8LhMA0YMIDGjh1Ln3zySUrwgZFd3bJW//YutGwrOFL8m0nw3PnzaNSll1BBYYSKSoqpoDBCZRXlVFAYofSMAHm8aXTB4IH0zqL/x7RJj/Orq9dpd5NOhHRdp/fffx9PPPEENmzYACKr/KWkpATDhw/HVVddhUgkgry8POtLu46joQvr9aXrOnbv3o033ngDb775JhoONaZ040skEohGo/B4PPD5fLjuuuvw0EMPITsz68zKc3agswJgO82ePZtee+01bN++PaWtQW5uLvr06YPq6mqUlZWhtLQU4XCYH8xmZ5CZv6ooCvbt24c9e/ZgzZo1WL16Nerq6vipP8np4FUdiqIgkUggHA6jT98+eGfBwjMaVDuddQB3pGHDhtG2bdsgyzIcDofVwysJoMvl4t9nzHLO7NgI65fJKkDt7RUFQYBmWI1SVVVFIi6fNYB2pLMe4K4oEAiQy+WC1+vt1HKIRQiJiFdssMoSVVVRX19/1oLZFX0tAT5H7fT16adwjrqkcwB/zen/A95t93gBcsobAAAAAElFTkSuQmCC"></span>Cyclone</button>
+    <button class="tab" role="tab" id="tab-carrera" aria-controls="panel-carrera" aria-selected="false"><span class="ico" aria-hidden="true">🏃</span>Run Club</button>
+    <button class="tab" role="tab" id="tab-natacion" aria-controls="panel-natacion" aria-selected="false"><span class="ico" aria-hidden="true">🏊</span>Swim Community</button>
+  </div>
+</nav>
+
+<!-- ============ CYCLONE ============ -->
+<section id="panel-cyclone" role="tabpanel" aria-labelledby="tab-cyclone">
+  <div class="card cal" id="cal-c">
+    <h2 class="test-name">Calendario de sesiones</h2>
+    <p class="test-sub">Lo que toca cada día, tal y como lo programa tu entrenador.</p>
+    <div class="calbody" data-cal="c">
+      <p class="estnote">Cargando calendario…</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="test-name">Test de potencia</h2>
+    <p class="test-sub">Pedalea al máximo esfuerzo que puedas sostener durante todo el test y anota tu potencia media.</p>
+
+    <details class="how">
+      <summary>Cómo hacer el test</summary>
+      <ol>
+        <li>Calienta 15 minutos, incluyendo tres aceleraciones de 30 segundos a cadencia alta.</li>
+        <li>Elige una duración: 3, 5 o 20 minutos. Sal controlado, no te fundas en el primer minuto.</li>
+        <li>Mantén el ritmo más alto que puedas sostener hasta el final y aprieta los últimos 15 segundos.</li>
+        <li>Anota la potencia media del esfuerzo e introdúcela abajo.</li>
+        <li>Repite siempre con la misma bici y la misma duración para poder comparar.</li>
+      </ol>
+    </details>
+
+    <div class="field">
+      <label class="label" for="cy-ftp">Introduce tu FTP</label>
+      <div class="inputrow">
+        <input id="cy-ftp" type="number" inputmode="numeric" min="50" max="600" step="1" placeholder="255" autocomplete="off">
+        <span class="unit">Vatios</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">¿Quieres conocer tu potencia relativa?</span>
+      <div class="inputrow">
+        <input id="cy-peso" type="text" inputmode="decimal" placeholder="75" aria-label="Peso corporal en kilos" autocomplete="off">
+        <span class="unit">kg · opcional</span>
+      </div>
+      <div class="seg two" id="cy-sexo" style="margin-top:8px">
+        <button type="button" data-sexo="h" aria-pressed="false">Hombre</button>
+        <button type="button" data-sexo="m" aria-pressed="false">Mujer</button>
+      </div>
+      <p class="test-sub" style="font-size:13px">Sexo de referencia de la tabla. Solo se usa para clasificar tus W/kg: no afecta al FTP ni a las zonas.</p>
+    </div>
+
+    <p class="err" id="cy-err" role="alert"></p>
+    <button class="cta" id="cy-go">Calcular mis zonas</button>
+    <button class="reset" id="cy-reset" hidden>Empezar de nuevo</button>
+  </div>
+  <div class="results" id="cy-out" hidden aria-live="polite"></div>
+</section>
+
+<!-- ============ CARRERA ============ -->
+<section id="panel-carrera" role="tabpanel" aria-labelledby="tab-carrera" hidden>
+  <div class="card cal" id="cal-r">
+    <h2 class="test-name">Calendario de sesiones</h2>
+    <p class="test-sub">Lo que toca cada día, tal y como lo programa tu entrenador.</p>
+    <div class="calbody" data-cal="r">
+      <p class="estnote">Cargando calendario…</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="test-name" id="ru-title">Test VAM de 6 minutos</h2>
+    <p class="test-sub" id="ru-sub">Corre la máxima distancia posible en 6 minutos, al esfuerzo más alto que puedas sostener hasta el final.</p>
+
+    <details class="how" id="ru-how">
+      <summary>Cómo hacer el test</summary>
+      <ol>
+        <li>Usa una pista de atletismo o un tramo llano y sin interrupciones.</li>
+        <li>Calienta 15 minutos y termina con tres progresiones de 20 segundos.</li>
+        <li>Corre 6 minutos exactos. Busca un ritmo regular: casi todo el mundo sale demasiado rápido.</li>
+        <li>Anota la distancia total en metros.</li>
+        <li>Repite el test cada 6 u 8 semanas, descansado y en condiciones parecidas.</li>
+      </ol>
+    </details>
+
+    <div class="field">
+      <span class="label">Qué quieres calcular</span>
+      <div class="seg two" id="ru-mode">
+        <button type="button" data-mode="test" aria-pressed="true">Test VAM<small>6 minutos</small></button>
+        <button type="button" data-mode="race" aria-pressed="false">Desde una carrera<small>Ya tengo marca</small></button>
+      </div>
+    </div>
+
+    <div id="ru-block-test">
+      <div class="field">
+        <label class="label" for="ru-dist">Distancia recorrida</label>
+        <div class="inputrow">
+          <input id="ru-dist" type="number" inputmode="numeric" min="500" max="3000" step="1" placeholder="1520" autocomplete="off">
+          <span class="unit">Metros</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="ru-block-race" hidden>
+      <div class="field">
+        <span class="label">Distancia de tu marca</span>
+        <div class="seg four" id="ru-rdist">
+          <button type="button" data-d="5" aria-pressed="false">5K</button>
+          <button type="button" data-d="10" aria-pressed="true">10K</button>
+          <button type="button" data-d="21.0975" aria-pressed="false">21K</button>
+          <button type="button" data-d="42.195" aria-pressed="false">42K</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="ru-tlbl">Tu tiempo · h : min : s</span>
+        <div class="timerow" role="group" aria-labelledby="ru-tlbl">
+          <div class="inputrow"><input id="ru-h" type="number" inputmode="numeric" min="0" max="9" step="1" placeholder="0" aria-label="Horas" autocomplete="off"></div>
+          <span class="colon" aria-hidden="true">:</span>
+          <div class="inputrow"><input id="ru-m" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="45" aria-label="Minutos" autocomplete="off"></div>
+          <span class="colon" aria-hidden="true">:</span>
+          <div class="inputrow"><input id="ru-s" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="00" aria-label="Segundos" autocomplete="off"></div>
+        </div>
+        <p class="test-sub" style="font-size:13.5px">Usa una carrera reciente y a tope. Cuanto más fresca sea la marca, mejor será la estimación.</p>
+      </div>
+
+      <details class="how" id="ru-objwrap">
+        <summary>Mi objetivo · opcional</summary>
+        <div class="field" style="margin-top:4px">
+          <span class="label">Distancia objetivo</span>
+          <div class="seg four" id="ru-odist">
+            <button type="button" data-d="5" aria-pressed="false">5K</button>
+            <button type="button" data-d="10" aria-pressed="true">10K</button>
+            <button type="button" data-d="21.0975" aria-pressed="false">21K</button>
+            <button type="button" data-d="42.195" aria-pressed="false">42K</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="ru-olbl">Tiempo objetivo · h : min : s</span>
+          <div class="timerow" role="group" aria-labelledby="ru-olbl">
+            <div class="inputrow"><input id="ru-oh" type="number" inputmode="numeric" min="0" max="9" step="1" placeholder="0" aria-label="Horas objetivo" autocomplete="off"></div>
+            <span class="colon" aria-hidden="true">:</span>
+            <div class="inputrow"><input id="ru-om" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="45" aria-label="Minutos objetivo" autocomplete="off"></div>
+            <span class="colon" aria-hidden="true">:</span>
+            <div class="inputrow"><input id="ru-os" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="00" aria-label="Segundos objetivo" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <p class="err" id="ru-err" role="alert"></p>
+    <button class="cta" id="ru-go">Calcular mis zonas</button>
+    <button class="reset" id="ru-reset" hidden>Empezar de nuevo</button>
+  </div>
+  <div class="results" id="ru-out" hidden aria-live="polite"></div>
+</section>
+
+<!-- ============ NATACIÓN ============ -->
+<section id="panel-natacion" role="tabpanel" aria-labelledby="tab-natacion" hidden>
+  <div class="card cal" id="cal-s">
+    <h2 class="test-name">Calendario de sesiones</h2>
+    <p class="test-sub">Lo que toca cada día, tal y como lo programa tu entrenador.</p>
+    <div class="calbody" data-cal="s">
+      <p class="estnote">Cargando calendario…</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="test-name">¿Qué test quieres realizar?</h2>
+
+    <div class="tpick" id="sw-pick">
+      <button type="button" class="tcard" data-test="tt" aria-pressed="true">
+        <div class="h">400 m contrarreloj</div>
+        <span class="b">Test rápido</span>
+        <p>Una forma sencilla de obtener una referencia aproximada de tus ritmos de entrenamiento.</p>
+      </button>
+      <button type="button" class="tcard" data-test="css" aria-pressed="false">
+        <div class="h">CSS 400 + 200</div>
+        <span class="b">Test más preciso</span>
+        <p>Utiliza dos esfuerzos para estimar tu Critical Swim Speed y establecer una referencia más individualizada para el entrenamiento.</p>
+      </button>
+    </div>
+
+    <details class="how">
+      <summary>¿Cuál elijo?</summary>
+      <ol>
+        <li><strong>400 m contrarreloj.</strong> Elige este test si buscas algo rápido y sencillo. Solo necesitas nadar 400 m al máximo ritmo sostenible y uniforme. La herramienta utiliza tu resultado para realizar una estimación de tus ritmos.</li>
+        <li><strong>CSS 400 + 200.</strong> Elige este test si quieres una referencia más precisa para entrenar. Utiliza el rendimiento de dos esfuerzos diferentes para estimar tu velocidad crítica de natación. Es especialmente útil para establecer ritmos de trabajo aeróbico y de umbral.</li>
+      </ol>
+    </details>
+
+    <details class="how" id="sw-how">
+      <summary>Cómo hacer el test</summary>
+      <ol id="sw-how-list"></ol>
+    </details>
+
+    <div class="field">
+      <span class="label">Longitud de piscina</span>
+      <div class="seg two" id="sw-pool">
+        <button type="button" data-pool="25" aria-pressed="true">25 m</button>
+        <button type="button" data-pool="50" aria-pressed="false">50 m</button>
+      </div>
+      <details class="how" style="border-top:0;padding-top:8px">
+        <summary>¿Por qué preguntamos la longitud?</summary>
+        <ol>
+          <li>Los tiempos pueden variar entre piscina de 25 y 50 m debido al número de virajes y fases de impulso. Por eso recomendamos comparar tests realizados en condiciones similares.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="field">
+      <span class="label" id="sw-lbl">Tiempo en 400 m</span>
+      <div class="timerow" role="group" aria-labelledby="sw-lbl">
+        <div class="inputrow"><input id="sw-min" type="number" inputmode="numeric" min="2" max="20" step="1" placeholder="07" aria-label="Minutos 400 m" autocomplete="off"></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="inputrow"><input id="sw-sec" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="20" aria-label="Segundos 400 m" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <div class="field" id="sw-block-200" hidden>
+      <span class="label" id="sw-lbl2">Tiempo en 200 m</span>
+      <div class="timerow" role="group" aria-labelledby="sw-lbl2">
+        <div class="inputrow"><input id="sw-min2" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="03" aria-label="Minutos 200 m" autocomplete="off"></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="inputrow"><input id="sw-sec2" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="30" aria-label="Segundos 200 m" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <p class="err" id="sw-err" role="alert"></p>
+    <button class="cta" id="sw-go">Calcular mis zonas</button>
+    <button class="reset" id="sw-reset" hidden>Empezar de nuevo</button>
+  </div>
+  <div class="results" id="sw-out" hidden aria-live="polite"></div>
+</section>
+
+<footer>
+  <p>Las zonas de entrenamiento son estimaciones obtenidas a partir de un test de campo. Tu fisiología, tu estado de forma, la fatiga y las condiciones ambientales pueden influir en los resultados.</p>
+  <p>Repite el test periódicamente para mantener tus zonas actualizadas.</p>
+  <p class="club">David Lloyd Clubs · Gavà Mar</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* paleta de zonas: fondo (spine) y color de texto legible */
+var COL7=['#2F6FB5','#2E9E5B','#E9B21A','#E9711C','#D22B2B','#7B1E2B','#6B2C91'];
+var TXT7=['#235489','#217544','#8A6500','#B5510C','#A81F1F','#7B1E2B','#5C2580'];
+var COL5=COL7.slice(0,5);
+var TXT5=TXT7.slice(0,5);
+
+function mmss(sec){
+  sec=Math.round(sec);
+  var m=Math.floor(sec/60), s=sec-m*60;
+  return m+':'+(s<10?'0':'')+s;
+}
+function tiempo(sec){
+  sec=Math.round(sec);
+  var h=Math.floor(sec/3600), m=Math.floor((sec-h*3600)/60), s=sec-h*3600-m*60;
+  if(h>0) return h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  return m+':'+(s<10?'0':'')+s;
+}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function el(id){return document.getElementById(id);}
+
+function ladder(zones,colors,texts){
+  var h='<div class="ladder">';
+  for(var i=0;i<zones.length;i++){
+    var z=zones[i], w=(4+i*(10/(zones.length-1))).toFixed(1);
+    h+='<article class="zone" style="--zc:'+colors[i]+';--zt:'+texts[i]+';--sw:'+w+'px">'
+     +   '<span class="spine" aria-hidden="true"></span>'
+     +   '<div class="zbody">'
+     +     '<div class="zhead"><span class="zid">'+esc(z.id)+'</span><span class="zname">'+esc(z.name)+'</span></div>'
+     +     '<div class="zrange">'+esc(z.main)+'<em>'+esc(z.unit)+'</em></div>'
+     +     (z.alt?'<div class="zalt">'+esc(z.alt)+'</div>':'')
+     +     '<div class="zmeta"><span class="chip">'+esc(z.pct)+'</span><span class="chip">RPE '+esc(z.rpe)+'</span></div>'
+     +     '<p class="zdesc">'+esc(z.desc)+'</p>'
+     +     (z.use?'<p class="zuse">'+esc(z.use)+'</p>':'')
+     +   '</div>'
+     + '</article>';
+  }
+  return h+'</div>';
+}
+function reveal(outEl,resetBtn,html){
+  outEl.innerHTML=html;
+  outEl.hidden=false;
+  outEl.classList.remove('fade');
+  void outEl.offsetWidth;
+  outEl.classList.add('fade');
+  resetBtn.hidden=false;
+  setTimeout(function(){outEl.scrollIntoView({behavior:'smooth',block:'start'});},60);
+}
+function fail(errEl,msg){errEl.textContent=msg;errEl.classList.add('show');}
+function clearErr(errEl){errEl.textContent='';errEl.classList.remove('show');}
+
+/* ---------------- pestañas ---------------- */
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(o){
+      var sel=(o===t);
+      o.setAttribute('aria-selected',sel?'true':'false');
+      el(o.getAttribute('aria-controls')).hidden=!sel;
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ================= CALENDARIO DE SESIONES ================= */
+/* Pega aquí el enlace CSV publicado de cada pestaña de Google Sheets.
+   Archivo → Compartir → Publicar en la web → elige la pestaña → formato CSV → Publicar.
+   Deja '' si esa disciplina todavía no tiene calendario y se mostrarán las instrucciones. */
+var CAL_CSV_URLS={
+  c:'',   /* Cyclone */
+  r:'',   /* Carrera */
+  s:''    /* Natación */
+};
+
+var CAL_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var CAL_DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var CAL_PALETA=['#2F6FB5','#2E9E5B','#E9B21A','#E9711C','#D22B2B','#7B1E2B','#6B2C91'];
+var CAL_KEYWORDS=[
+  [/ftp/,'#D22B2B'],[/power|potencia max|neuromuscular/,'#6B2C91'],
+  [/aerobic|aer[oó]bic/,'#2F6FB5'],[/tempo/,'#2E9E5B'],[/switch|cambio/,'#E9B21A'],
+  [/umbral|threshold/,'#D22B2B'],[/velocidad|sprint/,'#6B2C91'],
+  [/series?/,'#E9711C'],[/volumen|rodaje|continuo/,'#2F6FB5'],
+  [/pliometr/,'#6B2C91'],[/t[eé]cnica|drill/,'#2E9E5B'],
+  [/recuperaci[oó]n|recovery|suave/,'#A98E76'],[/fuerza|gym/,'#7B1E2B']
+];
+function calNormaliza(t){
+  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function calHash(t){
+  var h=0; for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))>>>0;
+  return CAL_PALETA[h%CAL_PALETA.length];
+}
+function calColor(tipo){
+  var n=calNormaliza(tipo);
+  for(var i=0;i<CAL_KEYWORDS.length;i++) if(CAL_KEYWORDS[i][0].test(n)) return CAL_KEYWORDS[i][1];
+  return calHash(n);
+}
+
+/* parser CSV simple: soporta comillas, comas dentro de campos y saltos de línea */
+function calParseCSV(txt){
+  var filas=[],fila=[],campo='',dentro=false;
+  txt=txt.replace(/\r\n/g,'\n');
+  for(var i=0;i<txt.length;i++){
+    var c=txt[i];
+    if(dentro){
+      if(c==='"'){
+        if(txt[i+1]==='"'){ campo+='"'; i++; } else { dentro=false; }
+      } else campo+=c;
+    } else {
+      if(c==='"') dentro=true;
+      else if(c===','){ fila.push(campo); campo=''; }
+      else if(c==='\n'){ fila.push(campo); filas.push(fila); fila=[]; campo=''; }
+      else campo+=c;
+    }
+  }
+  if(campo!==''||fila.length){ fila.push(campo); filas.push(fila); }
+  return filas;
+}
+
+function calFecha(raw){
+  raw=(raw||'').trim();
+  var m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(parseInt(m[1],10),parseInt(m[2],10)-1,parseInt(m[3],10));
+  m=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return new Date(parseInt(m[3],10),parseInt(m[2],10)-1,parseInt(m[1],10));
+  return null;
+}
+function calISO(d){
+  return d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate();
+}
+
+function calFilasDesdeCSV(txt){
+  var filas=calParseCSV(txt);
+  if(!filas.length) return [];
+  var cab=filas[0].map(function(x){return calNormaliza((x||'').trim());});
+  var iF=cab.indexOf('fecha'), iT=cab.indexOf('tipo'), iD=cab.indexOf('descripcion');
+  if(iF<0||iT<0) return [];
+  var out=[];
+  for(var i=1;i<filas.length;i++){
+    var f=filas[i]; if(!f||!f[iF]) continue;
+    var fecha=calFecha(f[iF]); if(!fecha) continue;
+    out.push({fecha:fecha,tipo:(f[iT]||'').trim(),desc:iD>=0?(f[iD]||'').trim():''});
+  }
+  return out;
+}
+
+function calFila(f,esHoy){
+  var dia=CAL_DIAS[f.fecha.getDay()], diaCap=dia.charAt(0).toUpperCase()+dia.slice(1);
+  return '<details class="calday'+(esHoy?' caltoday':'')+'"'+(esHoy?' open':'')+'>'
+    +'<summary class="calsum"><span class="chip2" style="background:'+calColor(f.tipo)+'"></span>'
+    +'<span class="fecha">'+f.fecha.getDate()+' · '+diaCap+'</span>'
+    +'<span class="tipo" style="color:'+calColor(f.tipo)+'">'+esc(f.tipo)+'</span>'
+    +'<span class="car" aria-hidden="true">▾</span></summary>'
+    +'<div class="desc">'+(f.desc?esc(f.desc):'Sin descripción para esta sesión.')+'</div>'
+    +'</details>';
+}
+
+/* Ventana visible: semana en curso (lunes a domingo) + la semana siguiente.
+   Se recalcula cada vez que se abre la página, así que siempre está al día sin tocar nada. */
+function calAgrupaPinta(cont,filas){
+  var hoyD=new Date(); hoyD.setHours(0,0,0,0);
+  var lunes=new Date(hoyD); lunes.setDate(lunes.getDate()-((lunes.getDay()+6)%7));
+  var finVentana=new Date(lunes); finVentana.setDate(finVentana.getDate()+14);
+
+  filas=filas.filter(function(f){ return f.fecha>=lunes; });
+  filas.sort(function(a,b){ return a.fecha-b.fecha; });
+
+  if(!filas.length){
+    cont.innerHTML='<p class="calempty">No hay sesiones próximas programadas en el calendario.</p>';
+    return;
+  }
+
+  var dentro=filas.filter(function(f){ return f.fecha<finVentana; });
+  var resto=filas.filter(function(f){ return f.fecha>=finVentana; });
+  var hoyISO=calISO(hoyD), mesActual='';
+
+  function pinta(lista){
+    var out='';
+    lista.forEach(function(f){
+      var mes=CAL_MESES[f.fecha.getMonth()]+' '+f.fecha.getFullYear();
+      if(mes!==mesActual){ out+='<p class="calmonth">'+esc(mes)+'</p>'; mesActual=mes; }
+      out+=calFila(f,calISO(f.fecha)===hoyISO);
+    });
+    return out;
+  }
+
+  var html=pinta(dentro);
+  if(resto.length){
+    html+='<button type="button" class="progclear" data-vermas="1" style="margin-top:6px">Ver más sesiones ('+resto.length+')</button>'
+        +'<div hidden data-mas="1">'+pinta(resto)+'</div>';
+  }
+  cont.innerHTML=html;
+  var btn=cont.querySelector('[data-vermas]');
+  if(btn) btn.addEventListener('click',function(){
+    var caja=cont.querySelector('[data-mas]');
+    caja.hidden=!caja.hidden;
+    btn.textContent=caja.hidden?('Ver más sesiones ('+resto.length+')'):'Ocultar';
+  });
+}
+
+function calInstrucciones(cont){
+  cont.innerHTML='<p class="calsetup">Este calendario todavía no está conectado. Cuando tengas tu Google Sheets publicado, pega el enlace en <code>CAL_CSV_URLS</code> dentro del archivo de la calculadora — no hace falta tocar nada más.</p>';
+}
+
+function calCarga(tag){
+  var cont=document.querySelector('[data-cal="'+tag+'"]');
+  if(!cont) return;
+  var url=CAL_CSV_URLS[tag];
+  if(!url){ calInstrucciones(cont); return; }
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error('http');
+    return r.text();
+  }).then(function(txt){
+    calAgrupaPinta(cont,calFilasDesdeCSV(txt));
+  }).catch(function(){
+    cont.innerHTML='<p class="calempty">No se ha podido cargar el calendario ahora mismo. Vuelve a intentarlo en unos minutos.</p>';
+  });
+}
+['c','r','s'].forEach(calCarga);
+
+/* ================= PROGRESO (guardado en el dispositivo) ================= */
+var PROG_KEY='dllgm_tz_v1';
+var PROG_META={
+  c:{nom:'FTP',unidad:'W',mejorEsMayor:true},
+  r:{nom:'VAM',unidad:'km/h',mejorEsMayor:true},
+  s:{nom:'Ritmo',unidad:'/100 m',mejorEsMayor:false}
+};
+var PEND={c:null,r:null,s:null};   /* último resultado calculado, aún sin guardar */
+
+function progLee(){
+  try{
+    var raw=window.localStorage.getItem(PROG_KEY);
+    if(!raw) return {c:[],r:[],s:[]};
+    var o=JSON.parse(raw);
+    return {c:o.c||[],r:o.r||[],s:o.s||[]};
+  }catch(e){ return null; }        /* null = almacenamiento no disponible */
+}
+function progEscribe(o){
+  try{ window.localStorage.setItem(PROG_KEY,JSON.stringify(o)); return true; }
+  catch(e){ return false; }
+}
+function progFecha(iso){
+  var p=iso.split('-');
+  return p[2]+'/'+p[1]+'/'+p[0];
+}
+function progHoy(){
+  var d=new Date();
+  var m=d.getMonth()+1, x=d.getDate();
+  return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x;
+}
+function progDias(a,b){   /* días entre dos fechas ISO */
+  return Math.round((new Date(b)-new Date(a))/86400000);
+}
+/* formato del valor según disciplina */
+function progValor(disc,v){
+  if(disc==='c') return Math.round(v)+' W';
+  if(disc==='r') return v.toFixed(1).replace('.',',')+' km/h';
+  return mmss(v)+' /100 m';
+}
+/* diferencia entre dos registros, ya interpretada como mejora o descenso */
+function progDelta(disc,actual,previo){
+  var meta=PROG_META[disc], d=actual-previo;
+  if(Math.abs(d)<(disc==='r'?0.05:0.5)) return {txt:'sin cambio',cls:'flat'};
+  var mejora=meta.mejorEsMayor ? d>0 : d<0;
+  var txt;
+  if(disc==='c') txt=(d>0?'+':'−')+Math.abs(Math.round(d))+' W';
+  else if(disc==='r') txt=(d>0?'+':'−')+Math.abs(d).toFixed(1).replace('.',',')+' km/h';
+  else txt=(d>0?'+':'−')+mmss(Math.abs(d));
+  return {txt:txt,cls:mejora?'up':'down'};
+}
+/* registro más cercano a N días atrás, dentro de una ventana */
+function progHito(lista,dias,ventana){
+  var hoy=progHoy(), mejor=null, mejorDif=1e9;
+  lista.forEach(function(e){
+    var dif=Math.abs(progDias(e.d,hoy)-dias);
+    if(dif<=ventana && dif<mejorDif){ mejor=e; mejorDif=dif; }
+  });
+  return mejor;
+}
+
+/* ---- gráfica de líneas en SVG, multiserie, pensada para móvil ---- */
+/* series: [{pts:[{k,v}], color, et}]  ·  k = clave temporal común */
+function grafica(claves,series,opts){
+  if(!claves.length) return '';
+  var W=300,H=152,L=44,R=12,T=16,B=26;
+  var ancho=W-L-R, alto=H-T-B;
+
+  function px(i){ return claves.length===1 ? L+ancho/2 : L+ancho*i/(claves.length-1); }
+  function escala(pts){
+    var vals=pts.map(function(p){return p.v;});
+    var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+    var mnR=mn, mxR=mx;
+    if(mx-mn<1e-9){ mn=mn-Math.abs(mn||1)*0.05-0.5; mx=mx+Math.abs(mx||1)*0.05+0.5; }
+    else { var m=(mx-mn)*0.18; mn-=m; mx+=m; }
+    return {mn:mn,mx:mx,mnR:mnR,mxR:mxR};
+  }
+  function py(v,e){
+    var norm=(v-e.mn)/(e.mx-e.mn);
+    if(opts.invertir) norm=1-norm;              /* menos es mejor: arriba = mejor */
+    return T+alto*(1-norm);
+  }
+
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(opts.alt||'Evolución')+'" style="display:block;overflow:visible">';
+  [0,0.5,1].forEach(function(f){
+    var y=T+alto*f;
+    g+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="rgba(85,58,49,.13)" stroke-width="1"/>';
+  });
+
+  series.forEach(function(se,idx){
+    if(!se.pts.length) return;
+    var e=escala(se.pts);
+    /* etiquetas del eje solo para la primera serie */
+    if(idx===0){
+      var arribaEsMax=!opts.invertir;
+      g+='<text x="'+(L-7)+'" y="'+(py(arribaEsMax?e.mxR:e.mnR,e)+3.5)+'" text-anchor="end" font-size="10" fill="rgba(85,58,49,.45)" font-family="system-ui,sans-serif">'+esc(se.eje(arribaEsMax?e.mxR:e.mnR))+'</text>';
+      if(e.mxR!==e.mnR)
+        g+='<text x="'+(L-7)+'" y="'+(py(arribaEsMax?e.mnR:e.mxR,e)+3.5)+'" text-anchor="end" font-size="10" fill="rgba(85,58,49,.45)" font-family="system-ui,sans-serif">'+esc(se.eje(arribaEsMax?e.mnR:e.mxR))+'</text>';
+    }
+    var d='',n=0;
+    se.pts.forEach(function(pt){
+      var i=claves.indexOf(pt.k);
+      if(i<0) return;
+      d+=(n?' L':'M')+px(i).toFixed(1)+' '+py(pt.v,e).toFixed(1); n++;
+    });
+    if(n>1){
+      if(idx===0){
+        var pr=se.pts[0], ul=se.pts[se.pts.length-1];
+        g+='<path d="'+d+' L'+px(claves.indexOf(ul.k)).toFixed(1)+' '+(T+alto)+' L'+px(claves.indexOf(pr.k)).toFixed(1)+' '+(T+alto)+' Z" fill="'+se.color+'" opacity=".10"/>';
+      }
+      g+='<path d="'+d+'" fill="none" stroke="'+se.color+'" stroke-width="'+(idx?2:2.5)+'" '+(idx?'stroke-dasharray="5 4" ':'')+'stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    se.pts.forEach(function(pt,j){
+      var i=claves.indexOf(pt.k); if(i<0) return;
+      var ultimo=(j===se.pts.length-1);
+      g+='<circle cx="'+px(i).toFixed(1)+'" cy="'+py(pt.v,e).toFixed(1)+'" r="'+(ultimo?4.5:3)+'" fill="'+(ultimo?se.color:'#fff')+'" stroke="'+se.color+'" stroke-width="2"/>';
+    });
+  });
+
+  var corta=function(k){ var q=k.slice(0,10).split('-'); return q[2]+'/'+q[1]; };
+  g+='<text x="'+px(0)+'" y="'+(H-8)+'" text-anchor="'+(claves.length===1?'middle':'start')+'" font-size="10" fill="rgba(85,58,49,.45)" font-family="system-ui,sans-serif">'+corta(claves[0])+'</text>';
+  if(claves.length>1)
+    g+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="rgba(85,58,49,.45)" font-family="system-ui,sans-serif">'+corta(claves[claves.length-1])+'</text>';
+  g+='</svg>';
+
+  /* leyenda con el último valor de cada serie, en su unidad completa */
+  var leg='<div class="leg">';
+  series.forEach(function(se){
+    if(!se.pts.length) return;
+    var ul=se.pts[se.pts.length-1];
+    leg+='<div class="legi"><span class="dot" style="background:'+se.color+'"></span>'
+       +'<span class="et">'+esc(se.et)+'</span><span class="val">'+esc(se.leyenda(ul.v))+'</span></div>';
+  });
+  return '<div class="chart">'+g+leg+'</div></div>';
+}
+
+/* ---- formatos por disciplina ---- */
+function fmtRitmoKm(kmh){ return mmss(60/kmh*60)+' /km'; }
+function fmtMS(seg100){ return (100/seg100).toFixed(2).replace('.',',')+' m/s'; }
+
+function progClave(e){ return e.d+' '+(e.h||'00:00'); }
+
+/* series listas para pintar, según disciplina */
+function progSeriesDe(disc,lista){
+  if(disc==='c'){
+    var ftp=lista.map(function(e){ return {k:progClave(e),v:e.v}; });
+    var wkg=[];
+    lista.forEach(function(e){ if(e.p) wkg.push({k:progClave(e),v:e.v/e.p}); });
+    return [
+      {pts:ftp,color:'#781953',et:'FTP',
+       eje:function(v){return Math.round(v)+' W';},
+       leyenda:function(v){return Math.round(v)+' W';}},
+      {pts:wkg,color:'#553A31',et:'Potencia relativa',
+       eje:function(v){return v.toFixed(2).replace('.',',');},
+       leyenda:function(v){return v.toFixed(2).replace('.',',')+' W/kg';}}
+    ];
+  }
+  if(disc==='r'){
+    return [{pts:lista.map(function(e){return {k:progClave(e),v:e.v};}),color:'#781953',et:'VAM',
+      eje:function(v){return v.toFixed(1).replace('.',',');},
+      leyenda:function(v){return v.toFixed(1).replace('.',',')+' km/h · '+fmtRitmoKm(v);}}];
+  }
+  return [{pts:lista.map(function(e){return {k:progClave(e),v:e.v};}),color:'#781953',et:'Ritmo',
+    eje:function(v){return mmss(v);},
+    leyenda:function(v){return mmss(v)+' /100 m · '+fmtMS(v);}}];
+}
+
+/* valor de una fila del historial: principal + secundario */
+function progFila(disc,e){
+  if(disc==='c'){
+    return {p:Math.round(e.v)+' W', s:e.p?(e.v/e.p).toFixed(2).replace('.',',')+' W/kg':''};
+  }
+  if(disc==='r'){
+    return {p:e.v.toFixed(1).replace('.',',')+' km/h', s:fmtRitmoKm(e.v)};
+  }
+  return {p:mmss(e.v)+' /100 m', s:fmtMS(e.v)};
+}
+function progInvertir(disc){ return disc==='s'; }
+
+function progAyudaMovil(){
+  return '<details class="how" style="margin-top:16px">'
+   +'<summary>Cómo conservar tu historial en el móvil</summary>'
+   +'<ol>'
+   +'<li><strong>Si has llegado desde Instagram o Beacons, sal del navegador interno.</strong> Pulsa el icono de los tres puntos o de compartir y elige <em>Abrir en Safari</em> o <em>Abrir en Chrome</em>. El navegador que se abre dentro de Instagram suele borrar los datos al cerrarse.</li>'
+   +'<li><strong>Añade la página a tu pantalla de inicio.</strong> En iPhone: botón de compartir y <em>Añadir a pantalla de inicio</em>. En Android: menú de tres puntos y <em>Añadir a pantalla de inicio</em>. Así vuelves siempre al mismo sitio y tu historial sigue ahí.</li>'
+   +'<li><strong>No uses navegación privada.</strong> En modo privado o incógnito nada se guarda al cerrar la pestaña.</li>'
+   +'<li><strong>Usa siempre el mismo navegador y el mismo móvil.</strong> Los datos se guardan en este dispositivo y no viajan contigo a otro.</li>'
+   +'<li><strong>Si borras el historial de navegación</strong> marcando datos de sitios web, perderás también tus tests. Antes de hacerlo, pulsa <em>Compartir resultado</em> y guárdate el texto.</li>'
+   +'</ol></details>';
+}
+
+function progBloque(disc){
+  var store=progLee();
+  if(store===null){
+    return '<div class="prog"><p class="estnote" style="margin:0 0 12px">Tu navegador no permite guardar datos en este momento. Si estás en modo privado, prueba en una ventana normal.</p>'+progAyudaMovil()+'</div>';
+  }
+  var lista=store[disc].slice(), h='<div class="prog">';
+
+  if(PEND[disc]) h+='<button class="save" data-guardar="'+disc+'">Guardar este resultado</button>';
+
+  if(!lista.length){
+    return h+'<p class="estnote">Guarda tus tests las veces que quieras para ver tu evolución en una gráfica. Los datos se quedan en este dispositivo: no se envían a ningún sitio y nadie más puede verlos.</p>'
+      +progAyudaMovil()+'</div>';
+  }
+
+  lista.sort(function(a,b){
+    var ka=progClave(a), kb=progClave(b);
+    return ka<kb?-1:(ka>kb?1:0);
+  });
+
+  var claves=lista.map(progClave);
+  h+=grafica(claves,progSeriesDe(disc,lista),{invertir:progInvertir(disc),alt:'Evolución de tus resultados'});
+  if(disc==='s') h+='<p class="chartnote">Subir en la gráfica significa nadar más rápido.</p>';
+  if(disc==='c') h+='<p class="chartnote">La línea discontinua aparece solo en los tests en los que registraste tu peso.</p>';
+
+  /* historial */
+  h+='<p class="sect-label" style="margin:16px 0 4px">Tu historial</p>';
+  for(var i=lista.length-1;i>=0;i--){
+    var e=lista[i], extra='';
+    var f=progFila(disc,e);
+    if(i>0){
+      var dd=progDelta(disc,e.v,lista[i-1].v);
+      extra='<i class="'+dd.cls+'">'+dd.txt+'</i>';
+    }
+    var mismoDia=lista.filter(function(x){ return x.d===e.d; }).length>1;
+    var sello=progFecha(e.d)+(mismoDia&&e.h?' · '+e.h:'');
+    h+='<div class="hrow"><span class="f">'+sello
+      +(e.tipo?'<b>'+esc(e.tipo)+'</b>':'')+'</span>'
+      +'<span class="n">'+f.p+extra+(f.s?'<small>'+f.s+'</small>':'')+'</span></div>';
+  }
+
+  /* hitos 3 y 6 meses */
+  var ultimo=lista[lista.length-1], hitos='';
+  [[90,'Hace 3 meses',30],[180,'Hace 6 meses',45]].forEach(function(x){
+    var ref=progHito(lista,x[0],x[2]);
+    if(ref && ref!==ultimo){
+      var d2=progDelta(disc,ultimo.v,ref.v), fr=progFila(disc,ref);
+      hitos+='<div class="hito"><span class="f">'+x[1]+' · '+progFecha(ref.d)+'</span>'
+           +'<span class="n">'+fr.p+' <i class="'+d2.cls+'" style="font-style:normal">'+d2.txt+'</i></span></div>';
+    }
+  });
+  if(hitos) h+='<p class="sect-label" style="margin:18px 0 4px">Tu evolución</p>'+hitos;
+  else h+='<p class="estnote">'+(progDias(lista[0].d,progHoy())<90
+      ? 'Cuando tengas tests separados por 3 y 6 meses, verás aquí tu evolución en esos plazos.'
+      : 'No hay ningún test cercano a los 3 o 6 meses. Repite el test cada 6 u 8 semanas para tener una curva fiable.')+'</p>';
+
+  h+=progAyudaMovil();
+  h+='<button class="progclear" data-borrar="'+disc+'">Borrar mi historial</button>';
+  return h+'</div>';
+}
+
+function progPinta(disc,cont){ el(cont).innerHTML=progBloque(disc); }
+
+function progHora(){
+  var d=new Date(), H=d.getHours(), M=d.getMinutes();
+  return (H<10?'0':'')+H+':'+(M<10?'0':'')+M;
+}
+function progGuarda(disc){
+  var store=progLee();
+  if(store===null||!PEND[disc]) return;
+  var reg={d:progHoy(),h:progHora(),v:PEND[disc].v};
+  if(PEND[disc].p) reg.p=PEND[disc].p;
+  if(PEND[disc].tipo) reg.tipo=PEND[disc].tipo;
+  store[disc].push(reg);                              /* siempre se añade: sin límite de frecuencia */
+  if(store[disc].length>200) store[disc]=store[disc].slice(-200);
+  progEscribe(store);
+}
+function progBorra(disc){
+  var store=progLee();
+  if(store===null) return;
+  store[disc]=[];
+  progEscribe(store);
+}
+/* delegación compartida: devuelve true si ha gestionado el clic */
+function progClic(e,disc,cont){
+  var g=e.target.closest('[data-guardar]');
+  if(g && g.getAttribute('data-guardar')===disc){
+    progGuarda(disc); progPinta(disc,cont);
+    var nuevo=el(cont).querySelector('[data-guardar]');
+    if(nuevo){ nuevo.textContent='Guardado'; setTimeout(function(){ nuevo.textContent='Guardar este resultado'; },1600); }
+    return true;
+  }
+  var b=e.target.closest('[data-borrar]');
+  if(b && b.getAttribute('data-borrar')===disc){ progBorra(disc); progPinta(disc,cont); return true; }
+  return false;
+}
+function progSeccion(disc,cont){
+  return '<p class="sect-label" style="margin-top:26px">Tu progreso</p>'
+    +'<p class="estintro">Guarda tus tests las veces que quieras para seguir tu evolución. Los datos se guardan solo en este dispositivo.</p>'
+    +'<div id="'+cont+'">'+progBloque(disc)+'</div>';
+}
+
+/* ================= CYCLONE ================= */
+/* Constantes centralizadas: modificar aquí cambia toda la pestaña */
+var FTP_FACTORS={P3:0.80,P5:0.85,P20:0.95};   /* Stages. P5 = 0,85 (NO 0,80) */
+var CY_NAMES={P3:'3 min',P5:'5 min',P20:'20 min'};
+var POWER_ZONES=[
+  {id:'Z1',name:'Recuperación activa',up:0.55,pct:'≤55% FTP',rpe:'1–2',desc:'Pedaleo muy suave. Recuperación y calentamiento.'},
+  {id:'Z2',name:'Resistencia aeróbica',up:0.75,pct:'56–75% FTP',rpe:'3–4',desc:'Base aeróbica. La mayor parte de tus rodajes largos.'},
+  {id:'Z3',name:'Tempo',up:0.90,pct:'76–90% FTP',rpe:'5–6',desc:'Ritmo sostenido y exigente. Construye fondo aeróbico.'},
+  {id:'Z4',name:'Umbral de lactato',up:1.05,pct:'91–105% FTP',rpe:'7–8',desc:'Tu techo sostenible. Es lo que sube el FTP.'},
+  {id:'Z5',name:'VO2máx',up:1.20,pct:'106–120% FTP',rpe:'9',desc:'Series duras de 3 a 5 minutos. Eleva tu techo aeróbico.'},
+  {id:'Z6',name:'Capacidad anaeróbica',up:1.50,pct:'121–150% FTP',rpe:'10',desc:'Esfuerzos cortos y muy intensos de 30 s a 2 min.'},
+  {id:'Z7',name:'Potencia neuromuscular',up:null,pct:'>150% FTP',rpe:'Máximo',desc:'Sprints de menos de 15 segundos. Potencia pura.'}
+];
+/* Columna FT de la tabla de referencia. Límite inferior de cada categoría, de mayor a menor. */
+var WKG_CLASSIFICATION_MALE=[
+  {min:5.87,cat:'Nivel mundial'},{min:5.24,cat:'Excepcional'},{min:4.71,cat:'Excelente'},
+  {min:4.18,cat:'Muy bueno'},{min:3.55,cat:'Bueno'},{min:3.02,cat:'Moderado'},
+  {min:2.40,cat:'Básico'},{min:0,cat:'Inicial'}
+];
+var WKG_CLASSIFICATION_FEMALE=[
+  {min:5.20,cat:'Nivel mundial'},{min:4.62,cat:'Excepcional'},{min:4.13,cat:'Excelente'},
+  {min:3.64,cat:'Muy bueno'},{min:3.06,cat:'Bueno'},{min:2.57,cat:'Moderado'},
+  {min:1.99,cat:'Básico'},{min:0,cat:'Inicial'}
+];
+
+var CY_SEXO=null;
+
+el('cy-sexo').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  CY_SEXO=b.getAttribute('data-sexo');
+  [].slice.call(this.querySelectorAll('button')).forEach(function(o){
+    o.setAttribute('aria-pressed',o===b?'true':'false');
+  });
+});
+
+function cyZones(ftp){
+  var zones=[],lower=0,upper;
+  for(var i=0;i<POWER_ZONES.length;i++){
+    var z=POWER_ZONES[i],main;
+    if(z.up===null){ main=lower+' W +'; }
+    else { upper=Math.round(z.up*ftp); main=lower+'–'+upper+' W'; }
+    zones.push({id:z.id,name:z.name,main:main,unit:'',alt:'',pct:z.pct,rpe:z.rpe,desc:z.desc});
+    if(z.up!==null) lower=upper+1;
+  }
+  return zones;
+}
+
+/* potencia media aproximada necesaria en cada test para ese FTP */
+function cyPerfil(ftp,testUsado){
+  var cells='';
+  ['P3','P5','P20'].forEach(function(k){
+    var w=Math.round(ftp/FTP_FACTORS[k]);
+    var marcado=(k===testUsado);
+    cells+='<div class="pcell'+(marcado?' on':'')+'"><div class="t">'+CY_NAMES[k]+'</div>'
+         + '<div class="n">'+w+' W</div>'
+         + '<div class="tag">'+(marcado?'Tu test':'')+'</div></div>';
+  });
+  return '<p class="sect-label" style="margin-top:26px">Tu perfil de potencia</p>'
+    +'<p class="estintro">Potencia estimada para cada test.</p>'
+    +'<div class="profile">'+cells+'</div>'
+    +'<p class="estnote">Potencia media aproximada que deberías sostener durante cada test para obtener el FTP indicado.</p>';
+}
+
+/* clasificación W/kg: recibe el valor sin redondear */
+function clasificaWkg(wkg,sexo){
+  var tabla=(sexo==='m')?WKG_CLASSIFICATION_FEMALE:WKG_CLASSIFICATION_MALE;
+  for(var i=0;i<tabla.length;i++){
+    if(wkg>=tabla[i].min) return {cat:tabla[i].cat,nivel:tabla.length-i};
+  }
+  return {cat:tabla[tabla.length-1].cat,nivel:1};
+}
+
+/* devuelve '' si no hay peso válido */
+function cyRelativa(ftp){
+  var bruto=(el('cy-peso').value||'').trim().replace(',','.');
+  if(bruto==='') return '';
+  var peso=parseFloat(bruto);
+  if(!isFinite(peso)||peso<=0) return null;      /* null = error de validación */
+  if(peso<20||peso>250) return null;
+
+  var wkg=ftp/peso;                              /* valor sin redondear */
+  if(PEND.c) PEND.c.p=peso;                      /* se guarda con el registro */
+  var h='<p class="sect-label" style="margin-top:26px">Tu potencia relativa</p><div class="wkg">'
+   +'<div class="v">'+wkg.toFixed(2).replace('.',',')+'</div><div class="u">W / kg</div>';
+
+  if(CY_SEXO){
+    var r=clasificaWkg(wkg,CY_SEXO);
+    var barras='';
+    for(var i=1;i<=8;i++) barras+='<i'+(i<=r.nivel?' class="on"':'')+'></i>';
+    h+='<div class="cat">'+esc(r.cat)+'</div><div class="scale" aria-hidden="true">'+barras+'</div>'
+      +'<p class="note">Clasificación orientativa según tu FTP relativo al peso corporal y la tabla de referencia seleccionada.</p>';
+  } else {
+    h+='<p class="note">FTP relativo al peso corporal. Selecciona un sexo de referencia si quieres ver también la clasificación.</p>';
+  }
+  return h+'</div>';
+}
+
+function cyExplain(){
+  return '<p class="sect-label" style="margin-top:26px">¿Qué significa esto?</p>'
+  +'<div class="explain"><h3>Cómo usar tus zonas</h3>'
+  +'<p>El FTP es la potencia que podrías sostener durante aproximadamente una hora. Cada zona es un porcentaje de ese valor, así que cuando tu FTP sube, las siete zonas suben con él.</p>'
+  +'<p>Pasa la mayor parte del tiempo en <strong>Z2</strong>. Añade una o dos sesiones duras por semana en <strong>Z4</strong> o <strong>Z5</strong>: ahí es donde se construye la forma. Z6 y Z7 son el condimento, no el plato principal.</p>'
+  +'<p>Repite el test cada 6 u 8 semanas. Las siete zonas siguen el modelo de potencia de Coggan.</p></div>';
+}
+
+/* única salida de resultados para las dos vías de entrada */
+function cyResultado(ftp,testUsado,notaFTP){
+  PEND.c={v:ftp};
+  var rel=cyRelativa(ftp);
+  if(rel===null){ return fail(el('cy-err'),'Revisa el peso: introduce un número entre 20 y 250 kg.'); }
+
+  var html=
+   '<p class="sect-label">Tu resultado</p>'
+  +'<div class="hero"><div class="k">'+(testUsado?'Tu FTP estimado':'Tu FTP')+'</div>'
+  +'<div class="v">'+ftp+'</div><div class="u">Vatios</div>'
+  +'<p class="note">'+notaFTP+'</p></div>'
+  +cyPerfil(ftp,testUsado)
+  +rel
+  +'<p class="sect-label" style="margin-top:26px">Tus zonas de potencia</p>'
+  +ladder(cyZones(ftp),COL7,TXT7)
+  +cyExplain()
+  +progSeccion('c','cy-prog');
+  reveal(el('cy-out'),el('cy-reset'),html);
+}
+
+el('cy-out').addEventListener('click',function(e){ progClic(e,'c','cy-prog'); });
+
+el('cy-go').addEventListener('click',function(){
+  var err=el('cy-err');
+  clearErr(err);
+
+  var f=parseFloat(el('cy-ftp').value);
+  if(!isFinite(f)||f<=0) return fail(err,'Introduce tu FTP en vatios.');
+  if(f<50||f>600) return fail(err,'Introduce un FTP entre 50 y 600 W.');
+  cyResultado(Math.round(f),null,'Valor introducido por ti. Todas tus zonas se calculan a partir de este FTP.');
+});
+
+el('cy-reset').addEventListener('click',function(){
+  el('cy-ftp').value=''; el('cy-peso').value='';
+  el('cy-out').hidden=true; el('cy-out').innerHTML='';
+  this.hidden=true; clearErr(el('cy-err'));
+  el('panel-cyclone').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ================= CARRERA ================= */
+var RU_B=[0.60,0.70,0.80,0.85,0.92,1.05];
+var RU_Z=[
+  {id:'R1',name:'Recuperación',rpe:'1–2',desc:'Objetivo: recuperar sin añadir carga.',use:'Úsala para: trote regenerativo, calentamientos y vueltas a la calma.'},
+  {id:'R2',name:'Suave / Aeróbico',rpe:'3–4',desc:'Objetivo: desarrollar la base aeróbica.',use:'Úsala para: rodajes suaves y tiradas largas fáciles.'},
+  {id:'R3',name:'Tempo',rpe:'5–6',desc:'Objetivo: mejorar el ritmo aeróbico sostenido.',use:'Úsala para: bloques continuos y ritmo de media maratón.'},
+  {id:'R4',name:'Umbral',rpe:'7–8',desc:'Objetivo: elevar tu umbral de lactato.',use:'Úsala para: series largas y tempo en torno a tu ritmo de 10K.'},
+  {id:'R5',name:'VAM / VO2máx',rpe:'9–10',desc:'Objetivo: subir tu techo aeróbico.',use:'Úsala para: series cortas de 30 s a 3 min con recuperación amplia.'}
+];
+var RU_EST=[
+  {n:'5 km',km:5,lo:0.90,hi:0.95},
+  {n:'10 km',km:10,lo:0.85,hi:0.90},
+  {n:'Media Maratón · 21,1 km',km:21.0975,lo:0.78,hi:0.85}
+];
+var RU_PISTA=[200,400,800,1000];
+var RU_MODE='test', RU_RD=10, RU_OD=10;
+var RU_LAST=null;   /* {sp:[...], vam:n} para el selector de ritmos de pista y compartir */
+
+var RU_DIST=[
+  {km:5,n:'5 km'},
+  {km:10,n:'10 km'},
+  {km:21.0975,n:'Media Maratón · 21,1 km'},
+  {km:42.195,n:'Maratón · 42,2 km'}
+];
+
+function segPulsado(cont,b){
+  [].slice.call(cont.querySelectorAll('button')).forEach(function(o){
+    o.setAttribute('aria-pressed',o===b?'true':'false');
+  });
+}
+
+el('ru-mode').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  RU_MODE=b.getAttribute('data-mode');
+  segPulsado(this,b);
+  var esTest=(RU_MODE==='test');
+  el('ru-block-test').hidden=!esTest;
+  el('ru-block-race').hidden=esTest;
+  el('ru-how').hidden=!esTest;
+  el('ru-title').textContent=esTest?'Test VAM de 6 minutos':'Predictor de marcas';
+  el('ru-sub').textContent=esTest
+    ?'Corre la máxima distancia posible en 6 minutos, al esfuerzo más alto que puedas sostener hasta el final.'
+    :'Introduce el resultado de una carrera reciente y estima tus marcas equivalentes en el resto de distancias.';
+  clearErr(el('ru-err'));
+});
+
+el('ru-rdist').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  RU_RD=parseFloat(b.getAttribute('data-d')); segPulsado(this,b);
+});
+el('ru-odist').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  RU_OD=parseFloat(b.getAttribute('data-d')); segPulsado(this,b);
+});
+
+/* tiempo (s) de recorrer km a una velocidad en km/h */
+function tiempoDe(km,kmh){ return km/kmh*3600; }
+
+/* ritmos de pista de la zona i, a partir de las velocidades ya calculadas */
+function ruPistaHTML(i){
+  var sp=RU_LAST.sp, cells='';
+  RU_PISTA.forEach(function(m){
+    var rapido=tiempoDe(m/1000,sp[i+1]), lento=tiempoDe(m/1000,sp[i]);
+    cells+='<div class="dcell"><div class="t">'+(m===1000?'1.000 m':m+' m')+'</div>'
+         + '<div class="n">'+mmss(rapido)+' – '+mmss(lento)+'</div></div>';
+  });
+  return cells;
+}
+function ruPistaBloque(sel){
+  var bts='';
+  for(var i=0;i<5;i++) bts+='<button type="button" data-pista="'+i+'" aria-pressed="'+(i===sel?'true':'false')+'">R'+(i+1)+'</button>';
+  return '<div class="picker" id="ru-picker">'+bts+'</div><div class="dists" id="ru-pista-out">'+ruPistaHTML(sel)+'</div>';
+}
+
+function ruEstimacion(vam){
+  var h='<p class="sect-label" style="margin-top:26px">Estimación según tu VAM</p>'
+   +'<p class="estintro">Según el resultado de tu test VAM, este es el rango de rendimiento que podrías alcanzar actualmente en diferentes distancias.</p>'
+   +'<div class="est">';
+  RU_EST.forEach(function(e){
+    var vRapida=vam*e.hi, vLenta=vam*e.lo;
+    h+='<article class="ecard">'
+      +'<div class="d">'+esc(e.n)+'</div>'
+      +'<div class="t">'+tiempo(e.km/vRapida*3600)+' – '+tiempo(e.km/vLenta*3600)+'</div>'
+      +'<div class="r">'+mmss(60/vRapida*60)+' – '+mmss(60/vLenta*60)+' /km</div>'
+      +'<div class="zmeta"><span class="chip">'+Math.round(e.lo*100)+'–'+Math.round(e.hi*100)+'% VAM</span></div>'
+      +'</article>';
+  });
+  return h+'</div><p class="estnote">La VAM refleja principalmente tu capacidad aeróbica máxima. Cuanto mayor es la distancia, mayor influencia tienen tu resistencia, economía de carrera y preparación específica.</p>';
+}
+
+function botonCompartir(){
+  return '<button class="reset" data-share="1" style="margin-top:22px">Compartir resultado</button>';
+}
+
+/* --- predictor desde marca reciente --- */
+function ruLeeTiempo(idh,idm,ids){
+  var h=parseFloat(el(idh).value), m=parseFloat(el(idm).value), s=parseFloat(el(ids).value);
+  if(!isFinite(h)) h=0;
+  if(!isFinite(m)) m=0;
+  if(!isFinite(s)) s=0;
+  if(m<0||m>59||s<0||s>59) return -1;
+  return h*3600+m*60+s;
+}
+function ruObjetivo(tMarca){
+  var t=ruLeeTiempo('ru-oh','ru-om','ru-os');
+  if(t<=0) return '';
+  var ritmo=t/60/RU_OD;
+  if(ritmo<2||ritmo>15) return '';
+  var nombre='';
+  RU_DIST.forEach(function(d){ if(Math.abs(d.km-RU_OD)<0.001) nombre=d.n; });
+  var vel=RU_OD/(t/3600);
+  var prev=tMarca*Math.pow(RU_OD/RU_RD,1.06);
+  var dif=t-prev;
+  var mejora=(prev-t)/prev*100;
+
+  return '<p class="sect-label" style="margin-top:26px">Mi objetivo</p>'
+   +'<div class="objcard">'
+   +'<div class="objrow"><span class="k">Distancia</span><span class="n">'+esc(nombre)+'</span></div>'
+   +'<div class="objrow"><span class="k">Tiempo objetivo</span><span class="n">'+tiempo(t)+'</span></div>'
+   +'<div class="objrow"><span class="k">Ritmo objetivo</span><span class="n">'+mmss(t/RU_OD)+' /km</span></div>'
+   +'<div class="objrow"><span class="k">Velocidad objetivo</span><span class="n">'+vel.toFixed(1).replace('.',',')+' km/h</span></div>'
+   +'<div class="objrow"><span class="k">Tu estimación actual</span><span class="n">'+tiempo(prev)+'</span></div>'
+   +'<div class="objrow"><span class="k">Diferencia</span><span class="n">'+(dif<0?'−':'+')+tiempo(Math.abs(dif))+'</span></div>'
+   +'<div class="objrow"><span class="k">Mejora necesaria</span><span class="n">'+(mejora>0?mejora.toFixed(1).replace('.',','):'0,0')+' %</span></div>'
+   +'<p class="estnote" style="margin-top:12px">Diferencia respecto a tu estimación actual.</p></div>';
+}
+
+function ruPredictor(){
+  var err=el('ru-err');
+  var t=ruLeeTiempo('ru-h','ru-m','ru-s');
+  if(t===-1) return fail(err,'Los minutos y los segundos deben estar entre 0 y 59.');
+  if(t<=0) return fail(err,'Introduce el tiempo de tu carrera.');
+  var ritmo=t/60/RU_RD;
+  if(ritmo<2||ritmo>15) return fail(err,'Ese tiempo da un ritmo fuera de rango. Revisa la distancia y el tiempo.');
+
+  var ref=null;
+  RU_DIST.forEach(function(d){ if(Math.abs(d.km-RU_RD)<0.001) ref=d; });
+
+  var cards='';
+  RU_DIST.forEach(function(d){
+    if(d===ref) return;
+    var tp=t*Math.pow(d.km/RU_RD,1.06);
+    cards+='<article class="ecard">'
+      +'<div class="d">'+esc(d.n)+'</div>'
+      +'<div class="t">'+tiempo(tp)+'</div>'
+      +'<div class="r">'+mmss(tp/d.km)+' /km</div>'
+      +'</article>';
+  });
+
+  RU_LAST=null;
+  var html=
+   '<p class="sect-label">Tu marca de referencia</p>'
+  +'<div class="hero"><div class="k">'+esc(ref.n)+'</div><div class="v">'+tiempo(t)+'</div>'
+  +'<div class="second"><div class="k">Ritmo</div><div class="v">'+mmss(t/RU_RD)+'</div><div class="u">min / km</div></div>'
+  +'<p class="note">Marcas equivalentes calculadas con la fórmula de Riegel: T₂ = T₁ × (D₂/D₁)^1,06.</p></div>'
+  +'<p class="sect-label" style="margin-top:26px">Marcas equivalentes</p>'
+  +'<p class="estintro">Estas son las marcas que te corresponderían en el resto de distancias con tu forma actual, si llegas entrenado a cada una de ellas.</p>'
+  +'<div class="est">'+cards+'</div>'
+  +'<p class="estnote">La predicción es más fiable entre distancias próximas, como de 5K a 10K. En maratón tiende a ser optimista si no has hecho el trabajo específico de resistencia. El desnivel, el calor y el viento tampoco están contemplados.</p>'
+  +ruObjetivo(t);
+
+  reveal(el('ru-out'),el('ru-reset'),html);
+}
+
+el('ru-go').addEventListener('click',function(){
+  var err=el('ru-err'), d=parseFloat(el('ru-dist').value);
+  clearErr(err);
+  if(RU_MODE==='race') return ruPredictor();
+  if(!isFinite(d)) return fail(err,'Introduce la distancia recorrida en metros.');
+  if(d<500||d>3000) return fail(err,'Introduce una distancia entre 500 y 3000 metros.');
+
+  var vam=d/100;
+  var sp=RU_B.map(function(p){return Math.round(vam*p*10)/10;});
+  RU_LAST={sp:sp,vam:vam};
+  PEND.r={v:vam};
+
+  var zones=[];
+  for(var i=0;i<5;i++){
+    var lo=sp[i], hi=sp[i+1];
+    zones.push({
+      id:RU_Z[i].id,name:RU_Z[i].name,
+      main:lo.toFixed(1).replace('.',',')+'–'+hi.toFixed(1).replace('.',','),unit:'km/h',
+      alt:mmss(60/lo*60)+'–'+mmss(60/hi*60)+' /km',
+      pct:Math.round(RU_B[i]*100)+'–'+Math.round(RU_B[i+1]*100)+'% VAM',
+      rpe:RU_Z[i].rpe,desc:RU_Z[i].desc,use:RU_Z[i].use
+    });
+  }
+
+  var html=
+   '<p class="sect-label">Tu resultado</p>'
+  +'<div class="hero"><div class="k">Tu VAM</div><div class="v">'+vam.toFixed(1).replace('.',',')+'</div><div class="u">km / h</div>'
+  +'<div class="second"><div class="k">Ritmo VAM</div><div class="v">'+mmss(60/vam*60)+'</div><div class="u">min / km</div></div>'
+  +'<p class="note">Velocidad aeróbica máxima obtenida con el test de 6 minutos (Cazorla y Léger). Distancia ÷ 100 = km/h.</p></div>'
+  +'<p class="sect-label" style="margin-top:26px">Tus zonas de carrera</p>'
+  +ladder(zones,COL5,TXT5)
+  +'<p class="sect-label" style="margin-top:26px">Tus ritmos de pista</p>'
+  +'<p class="estintro">Convierte tus ritmos de entrenamiento en tiempos de referencia para tus series.</p>'
+  +ruPistaBloque(1)
+  +ruEstimacion(vam)
+  +'<p class="sect-label" style="margin-top:26px">¿Qué significa esto?</p>'
+  +'<div class="explain"><h3>Cómo usar tus zonas</h3>'
+  +'<p>La VAM es la velocidad mínima a la que alcanzas tu consumo máximo de oxígeno. Cada zona es un porcentaje de ese valor.</p>'
+  +'<p>Más km/h significa menos min/km y más intensidad. Mantén alrededor del 80% de tu volumen semanal en <strong>R1–R2</strong> y reserva <strong>R4–R5</strong> para una o dos sesiones por semana.</p>'
+  +'<p>Tu 10K está en torno a R4 y tu media maratón en la parte alta de R3. Repite el test cada 6 u 8 semanas.</p></div>'
+  +progSeccion('r','ru-prog')
+  +botonCompartir();
+
+  reveal(el('ru-out'),el('ru-reset'),html);
+});
+
+/* selector de ritmos de pista + compartir, por delegación */
+el('ru-out').addEventListener('click',function(e){
+  if(progClic(e,'r','ru-prog')) return;
+  var b=e.target.closest('[data-pista]');
+  if(b && RU_LAST){
+    var i=parseInt(b.getAttribute('data-pista'),10);
+    segPulsado(el('ru-picker'),b);
+    el('ru-pista-out').innerHTML=ruPistaHTML(i);
+    return;
+  }
+  if(e.target.closest('[data-share]')) compartir(ruTexto(),e.target.closest('[data-share]'));
+});
+
+function ruTexto(){
+  if(!RU_LAST) return '';
+  var sp=RU_LAST.sp, t='Mis zonas de carrera\nVAM: '+RU_LAST.vam.toFixed(1).replace('.',',')+' km/h\n';
+  for(var i=0;i<5;i++){
+    t+=RU_Z[i].id+' '+RU_Z[i].name+': '+sp[i].toFixed(1).replace('.',',')+'–'+sp[i+1].toFixed(1).replace('.',',')+' km/h · '
+      +mmss(60/sp[i]*60)+'–'+mmss(60/sp[i+1]*60)+' /km\n';
+  }
+  return t+'\nCalculadora de Zonas · David Lloyd Gavà Mar';
+}
+
+el('ru-reset').addEventListener('click',function(){
+  el('ru-dist').value='';
+  el('ru-h').value=''; el('ru-m').value=''; el('ru-s').value='';
+  el('ru-oh').value=''; el('ru-om').value=''; el('ru-os').value='';
+  RU_LAST=null;
+  el('ru-out').hidden=true; el('ru-out').innerHTML='';
+  this.hidden=true; clearErr(el('ru-err'));
+  el('panel-carrera').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ================= COMPARTIR ================= */
+function compartir(txt,btn){
+  if(!txt) return;
+  if(navigator.share){
+    navigator.share({text:txt}).catch(function(){});
+    return;
+  }
+  var ok=function(){ var o=btn.textContent; btn.textContent='Copiado'; setTimeout(function(){btn.textContent=o;},1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(function(){});
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.position='absolute'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); ok(); }catch(err){}
+    document.body.removeChild(ta);
+  }
+}
+
+/* ================= NATACIÓN ================= */
+var SW_B=[0.80,0.87,0.94,1.00,1.04,1.12];
+var SW_Z=[
+  {id:'R1',name:'Recuperación / Técnica',rpe:'1–2',desc:'Objetivo: trabajo suave.',use:'Úsala para: calentamientos, recuperaciones y técnica.'},
+  {id:'R2',name:'Aeróbico',rpe:'3–4',desc:'Objetivo: trabajo cómodo y sostenible.',use:'Úsala para: volumen y series aeróbicas largas.'},
+  {id:'R3',name:'Tempo',rpe:'5–6',desc:'Objetivo: trabajo aeróbico medio-alto.',use:'Úsala para: bloques sostenidos y ritmo controlado.'},
+  {id:'R4',name:'Umbral / CSS',rpe:'7–8',desc:'Objetivo: trabajo próximo al ritmo crítico.',use:'Úsala para: series de CSS y trabajo de umbral.'},
+  {id:'R5',name:'Alta intensidad',rpe:'9–10',desc:'Objetivo: trabajo rápido.',use:'Úsala para: VO₂máx, velocidad y repeticiones cortas.'}
+];
+var SW_PISCINA=[25,50,100,200,400];
+var SW_TEST='tt', SW_POOL='25';
+var SW_LAST=null;   /* {b:[...], ref:seg, esCSS:bool} */
+
+var SW_HOW={
+  tt:['Realiza un calentamiento completo.',
+      'Nada 400 m al máximo ritmo que puedas sostener de forma uniforme.',
+      'Evita salir excesivamente rápido.',
+      'Registra tu tiempo total.',
+      'Utiliza siempre que sea posible la misma piscina y condiciones cuando repitas el test.'],
+  css:['Realiza un calentamiento completo.',
+      'Nada 400 m a máxima intensidad sostenible y registra el tiempo.',
+      'Recupera suficientemente antes del segundo esfuerzo.',
+      'Nada 200 m a máxima intensidad y registra el tiempo.',
+      'Introduce ambos resultados en la calculadora.']
+};
+function swPintaHow(){
+  var l=SW_HOW[SW_TEST], h='';
+  l.forEach(function(x){ h+='<li>'+esc(x)+'</li>'; });
+  el('sw-how-list').innerHTML=h;
+}
+swPintaHow();
+
+el('sw-pick').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  SW_TEST=b.getAttribute('data-test');
+  segPulsado(this,b);
+  el('sw-block-200').hidden=(SW_TEST!=='css');
+  swPintaHow();
+  clearErr(el('sw-err'));
+});
+el('sw-pool').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  SW_POOL=b.getAttribute('data-pool'); segPulsado(this,b);
+});
+
+function swLee(idm,ids){
+  var m=parseFloat(el(idm).value), s=parseFloat(el(ids).value);
+  if(!isFinite(m)) return -1;
+  if(!isFinite(s)) s=0;
+  if(s<0||s>=60||m<0) return -1;
+  return m*60+s;
+}
+
+function swPiscinaHTML(i){
+  var b=SW_LAST.b, cells='';
+  SW_PISCINA.forEach(function(m){
+    var rapido=b[i+1]*m/100, lento=b[i]*m/100;
+    cells+='<div class="dcell"><div class="t">'+m+' m</div>'
+         + '<div class="n">'+mmss(rapido)+' – '+mmss(lento)+'</div></div>';
+  });
+  return cells;
+}
+function swPiscinaBloque(sel){
+  var bts='';
+  for(var i=0;i<5;i++) bts+='<button type="button" data-pisc="'+i+'" aria-pressed="'+(i===sel?'true':'false')+'">R'+(i+1)+'</button>';
+  return '<div class="picker" id="sw-picker">'+bts+'</div><div class="dists" id="sw-pisc-out">'+swPiscinaHTML(sel)+'</div>';
+}
+
+el('sw-go').addEventListener('click',function(){
+  var err=el('sw-err');
+  clearErr(err);
+
+  var t400=swLee('sw-min','sw-sec');
+  if(t400===-1) return fail(err,'Introduce tu tiempo de 400 m. Los segundos deben estar entre 0 y 59.');
+  if(t400<180||t400>1200) return fail(err,'Introduce un tiempo de 400 m entre 3:00 y 20:00.');
+
+  var refPace, esCSS=(SW_TEST==='css'), t200=null;
+  if(esCSS){
+    t200=swLee('sw-min2','sw-sec2');
+    if(t200===-1) return fail(err,'Introduce tu tiempo de 200 m. Los segundos deben estar entre 0 y 59.');
+    if(t200<=0) return fail(err,'Introduce tu tiempo de 200 m.');
+    if(t200>=t400) return fail(err,'Revisa los tiempos introducidos: el 400 m debe ser más lento que el 200 m.');
+    refPace=(t400-t200)/2;                      /* CSS en s/100 m */
+    if(refPace<40||refPace>240) return fail(err,'Revisa los tiempos introducidos.');
+    if(refPace<=t400/4) return fail(err,'Revisa los tiempos introducidos.');
+  } else {
+    refPace=(t400/4)/0.96;                      /* ritmo de referencia estimado */
+  }
+
+  var b=SW_B.map(function(p){return Math.round(refPace/p);});
+  SW_LAST={b:b,ref:refPace,esCSS:esCSS};
+  PEND.s={v:refPace,tipo:esCSS?'CSS 400+200':'400 m contrarreloj'};
+
+  var zones=[];
+  for(var i=0;i<5;i++){
+    zones.push({
+      id:SW_Z[i].id,name:SW_Z[i].name,
+      main:mmss(b[i+1])+'–'+mmss(b[i]),unit:'/100 m',alt:'',
+      pct:Math.round(SW_B[i]*100)+'–'+Math.round(SW_B[i+1]*100)+(esCSS?'% CSS':'% referencia'),
+      rpe:SW_Z[i].rpe,desc:SW_Z[i].desc,use:SW_Z[i].use
+    });
+  }
+
+  var hero;
+  if(esCSS){
+    hero='<div class="hero"><div class="k">Tu CSS</div><div class="v">'+mmss(refPace)+'</div><div class="u">min / 100 m</div>'
+      +'<p class="note">Tu CSS representa una estimación de la velocidad de natación que puedes sostener alrededor de tu intensidad de umbral. Utilizamos esta referencia para calcular tus ritmos de entrenamiento.</p></div>';
+  } else {
+    hero='<div class="hero"><div class="k">Tu ritmo de referencia estimado</div><div class="v">'+mmss(refPace)+'</div><div class="u">min / 100 m</div>'
+      +'<p class="note">Estimación basada en tu rendimiento en 400 m, cuyo ritmo medio fue '+mmss(t400/4)+' /100 m. Un 400 m contrarreloj se nada por encima del umbral, por eso se ajusta antes de calcular las zonas.</p></div>';
+  }
+
+  var html=
+   '<p class="sect-label">Tu resultado</p>'
+  +hero
+  +'<p class="sect-label" style="margin-top:26px">Tus zonas de natación</p>'
+  +ladder(zones,COL5,TXT5)
+  +'<p class="sect-label" style="margin-top:26px">Tus ritmos en piscina</p>'
+  +'<p class="estintro">Convierte tus zonas en tiempos objetivo para las distancias más habituales.</p>'
+  +swPiscinaBloque(1)
+  +'<p class="estnote">Tiempos calculados para piscina de '+SW_POOL+' m. Para comparar tu evolución, intenta repetir el test en la misma longitud de piscina.</p>'
+  +'<p class="sect-label" style="margin-top:26px">¿Qué significa esto?</p>'
+  +'<div class="explain"><h3>Cómo usar tus zonas</h3>'
+  +'<p>Menos tiempo por 100 m significa nadar más rápido y más fuerte. El ritmo de tu test de 400 m cae dentro de R5, y es lo esperado: ese esfuerzo está por encima de tu umbral.</p>'
+  +'<p>Construye la mayor parte del volumen en <strong>R2</strong>, usa <strong>R4</strong> para las series que suben tu umbral y deja <strong>R1</strong> para el trabajo técnico.</p>'
+  +'<p>Repite el test cada 6 u 8 semanas, en la misma piscina siempre que puedas.</p></div>'
+  +progSeccion('s','sw-prog')
+  +botonCompartir();
+
+  reveal(el('sw-out'),el('sw-reset'),html);
+});
+
+el('sw-out').addEventListener('click',function(e){
+  if(progClic(e,'s','sw-prog')) return;
+  var b=e.target.closest('[data-pisc]');
+  if(b && SW_LAST){
+    var i=parseInt(b.getAttribute('data-pisc'),10);
+    segPulsado(el('sw-picker'),b);
+    el('sw-pisc-out').innerHTML=swPiscinaHTML(i);
+    return;
+  }
+  if(e.target.closest('[data-share]')) compartir(swTexto(),e.target.closest('[data-share]'));
+});
+
+function swTexto(){
+  if(!SW_LAST) return '';
+  var b=SW_LAST.b;
+  var t='Mis zonas de natación\n'+(SW_LAST.esCSS?'CSS: ':'Ritmo de referencia: ')+mmss(SW_LAST.ref)+' /100 m\n';
+  for(var i=0;i<5;i++) t+=SW_Z[i].id+' '+SW_Z[i].name+': '+mmss(b[i+1])+'–'+mmss(b[i])+' /100 m\n';
+  return t+'Piscina de '+SW_POOL+' m\n\nCalculadora de Zonas · David Lloyd Gavà Mar';
+}
+
+el('sw-reset').addEventListener('click',function(){
+  el('sw-min').value=''; el('sw-sec').value='';
+  el('sw-min2').value=''; el('sw-sec2').value='';
+  SW_LAST=null;
+  el('sw-out').hidden=true; el('sw-out').innerHTML='';
+  this.hidden=true; clearErr(el('sw-err'));
+  el('panel-natacion').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+[['cy-ftp','cy-go'],['cy-peso','cy-go'],
+ ['ru-dist','ru-go'],['ru-h','ru-go'],['ru-m','ru-go'],['ru-s','ru-go'],
+ ['ru-oh','ru-go'],['ru-om','ru-go'],['ru-os','ru-go'],
+ ['sw-min','sw-go'],['sw-sec','sw-go'],['sw-min2','sw-go'],['sw-sec2','sw-go']].forEach(function(p){
+  el(p[0]).addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();el(p[1]).click();} });
+});
+
+})();
+</script>
+</body>
+</html>
